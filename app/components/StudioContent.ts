@@ -1,0 +1,553 @@
+export type Lang = "es" | "en";
+
+export const WHATSAPP_NUMBER = "18299946354";
+export const CONTACT_EMAIL = "warling@grolow.com";
+
+export function whatsappUrl(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+export const STUDIO_COPY = {
+  es: {
+    nav: {
+      build: "Qué creamos",
+      work: "Proyectos",
+      method: "Método",
+      labs: "Labs",
+      faq: "Preguntas",
+      cta: "Hablemos de tu producto",
+      openMenu: "Abrir menú",
+      closeMenu: "Cerrar menú",
+    },
+    hero: {
+      eyebrow: "Grolow Studio · Ingeniería de software · Santo Domingo",
+      lines: [
+        { text: "Creamos", accent: false },
+        { text: "software que", accent: true },
+        { text: "escala y", accent: true },
+        { text: "juega.", accent: false },
+      ],
+      subtitle:
+        "Somos la división de Grolow enfocada en construir producto digital real: plataformas SaaS, herramientas de productividad, aplicaciones web y móviles, y videojuegos.",
+      ctaPrimary: "Iniciar un proyecto",
+      ctaSecondary: "Explorar Grolow Labs",
+      dialLabel: "Líneas de Grolow Studio",
+      pillars: [
+        {
+          id: "saas",
+          label: "SaaS",
+          line: "Plataformas multiusuario con pagos, paneles, APIs y arquitectura lista para crecer.",
+        },
+        {
+          id: "tools",
+          label: "Herramientas",
+          line: "Utilidades web, automatizaciones internas e integraciones con IA que quitan trabajo manual.",
+        },
+        {
+          id: "apps",
+          label: "Aplicaciones",
+          line: "Apps web y móviles rápidas, mantenibles y diseñadas para el uso diario real.",
+        },
+        {
+          id: "games",
+          label: "Videojuegos",
+          line: "Prototipos, mundos interactivos y juegos web en Godot 4 / WebGL 2.",
+        },
+      ],
+    },
+    disciplines: {
+      eyebrow: "Qué construimos",
+      headingA: "Un mismo estándar de ingeniería.",
+      headingB: "Cuatro formatos de producto.",
+      intro:
+        "Mientras grolow.com crea webs comerciales que venden para negocios, en Grolow Studio diseñamos y programamos el software detrás de ideas, operaciones y experiencias interactivas.",
+      items: [
+        {
+          num: "01",
+          tag: "Producto recurrente",
+          title: "SaaS",
+          desc: "Desde el MVP funcional hasta plataformas completas con suscripciones, roles, paneles de métricas y bases de datos preparadas para producción.",
+          stack: ["Next.js", "PostgreSQL", "Stripe / Auth", "APIs"],
+        },
+        {
+          num: "02",
+          tag: "Eficiencia e IA",
+          title: "Herramientas",
+          desc: "Paneles internos, calculadoras, editores, bots y automatizaciones pensadas para eliminar tareas repetitivas en equipos y empresas.",
+          stack: ["TypeScript", "Node / Python", "LLMs", "Webhooks"],
+        },
+        {
+          num: "03",
+          tag: "Web y móvil",
+          title: "Aplicaciones",
+          desc: "Aplicaciones centradas en velocidad y claridad: gestión operativa, finanzas personales, catálogos interactivos y apps multiplataforma.",
+          stack: ["React", "Expo / RN", "Tailwind", "Cloud"],
+        },
+        {
+          num: "04",
+          tag: "Interactivo",
+          title: "Videojuegos",
+          desc: "Experiencias jugables, simulaciones y prototipos web en WebGL 2 listos para probarse directo desde el navegador sin descargas.",
+          stack: ["Godot 4", "GDScript", "WebGL 2", "Web Audio"],
+        },
+      ],
+    },
+    ecosystem: {
+      eyebrow: "Ecosistema Grolow",
+      heading: "Tres espacios. Un solo criterio.",
+      cards: [
+        {
+          domain: "grolow.com",
+          role: "Agencia web",
+          desc: "Sitios comerciales, tiendas con WhatsApp, diseño de conversión y mantenimiento para negocios.",
+          cta: "Ir a grolow.com",
+          href: "https://www.grolow.com",
+          external: true,
+          active: false,
+        },
+        {
+          domain: "studio.grolow.com",
+          role: "Ingeniería de producto",
+          desc: "Diseño y desarrollo de software a medida: SaaS, herramientas, aplicaciones y videojuegos.",
+          cta: "Estás aquí",
+          href: "#construimos",
+          external: false,
+          active: true,
+        },
+        {
+          domain: "labs.grolow.com",
+          role: "Laboratorio abierto",
+          desc: "Demos públicas, herramientas gratuitas, experimentos con IA y juegos jugables en el navegador.",
+          cta: "Abrir Labs",
+          href: "https://labs.grolow.com",
+          external: true,
+          active: false,
+        },
+      ],
+    },
+    work: {
+      eyebrow: "Productos y prototipos",
+      headingA: "Software que ya está",
+      headingB: "construido o en prueba.",
+      projects: [
+        {
+          badge: "En vivo en Labs",
+          badgeTone: "lime" as const,
+          category: "Videojuego · Godot 4",
+          title: "Simulación",
+          desc: "Experiencia web exportada desde Godot 4.7.2 (WebGL 2) y empaquetada para cargarse por partes directamente en el navegador desde Grolow Labs.",
+          meta: "WebGL 2 · Escritorio · ~156 MB",
+          cta: "Jugar en Labs",
+          href: "https://labs.grolow.com/games/simulation",
+          external: true,
+        },
+        {
+          badge: "MVP App",
+          badgeTone: "cyan" as const,
+          category: "Aplicación móvil · Expo",
+          title: "Omosi",
+          desc: "App de finanzas personales para registrar movimientos, compras, ventas y ganancias con estadísticas visuales claras y sin fricción.",
+          meta: "React Native · Finanzas personales",
+          cta: "Ver en GitHub",
+          href: "https://github.com/warling-lopez/omosi-mvp",
+          external: true,
+        },
+        {
+          badge: "SaaS / Demo",
+          badgeTone: "cyan" as const,
+          category: "Gestión · Panel + App",
+          title: "PLAY Academias",
+          desc: "Plataforma marca blanca para academias de béisbol con panel administrativo y experiencia dedicada para padres y jugadores.",
+          meta: "Multi-rol · Web App",
+          cta: "Consultar demo",
+          href: "#contacto",
+          external: false,
+        },
+        {
+          badge: "Herramienta IA",
+          badgeTone: "cyan" as const,
+          category: "Automatización",
+          title: "W.AI / OpenWally",
+          desc: "Asistentes y utilidades enfocadas en automatizar tareas repetitivas, organizar información y acelerar flujos diarios de oficina.",
+          meta: "TypeScript · Integraciones IA",
+          cta: "Ver en GitHub",
+          href: "https://github.com/warling-lopez/OpenWally",
+          external: true,
+        },
+      ],
+    },
+    method: {
+      eyebrow: "Nuestro método",
+      heading: "Así construimos",
+      subheading: "Sin humo, sin sprints eternos ni cajas negras. Cada fase deja un entregable real que puedes probar.",
+      steps: [
+        {
+          num: "01",
+          title: "Definición",
+          desc: "Traducimos la idea a flujos concretos, alcance de MVP y lo que de verdad necesita salir primero.",
+        },
+        {
+          num: "02",
+          title: "Arquitectura",
+          desc: "Elegimos base de datos, stack, modelo de datos y estructura limpia antes de escribir la primera pantalla.",
+        },
+        {
+          num: "03",
+          title: "Construcción",
+          desc: "Entregas continuas y navegables. Ves avanzar el software real, pruebas en entorno vivo y ajustamos rápido.",
+        },
+        {
+          num: "04",
+          title: "Lanzamiento y evolución",
+          desc: "Despliegue en producción, dominios, métricas, backups y hoja de ruta clara para iterar con usuarios reales.",
+        },
+      ],
+      pillars: [
+        {
+          title: "Arquitectura que aguanta",
+          desc: "Separamos dominio, interfaz y datos para que el proyecto pueda crecer sin reescribirse a los seis meses.",
+        },
+        {
+          title: "Interfaz con intención",
+          desc: "Nada de paneles confusos: cada botón, estado y pantalla responde a una tarea concreta del usuario.",
+        },
+        {
+          title: "Velocidad desde el día uno",
+          desc: "Cargas ligeras, código medido y despliegues en edge para que web apps y herramientas respondan al instante.",
+        },
+      ],
+    },
+    faq: {
+      eyebrow: "Preguntas frecuentes",
+      heading: "Lo que suelen preguntarnos",
+      items: [
+        {
+          q: "¿Cuál es la diferencia entre grolow.com, studio.grolow.com y labs.grolow.com?",
+          a: "grolow.com es nuestra agencia de diseño y desarrollo web para negocios que quieren vender más y ordenar sus pedidos. studio.grolow.com es el brazo de ingeniería para crear SaaS, herramientas, apps y videojuegos. labs.grolow.com es el espacio abierto donde publicamos demos, juegos jugables y utilidades gratuitas.",
+        },
+        {
+          q: "¿Pueden ayudarme a pasar de una idea a un MVP funcional?",
+          a: "Sí. Ayudamos a recortar lo superfluo, definir el núcleo que valida la idea y lanzar un MVP usable en semanas en lugar de meses de teoría.",
+        },
+        {
+          q: "¿Con qué tecnologías trabajan?",
+          a: "En web y SaaS usamos principalmente TypeScript, React, Next.js, Tailwind CSS, Node.js, Python y PostgreSQL. En móvil, Expo / React Native. En videojuegos y simulaciones interactivas, Godot 4 con exportación web (WebGL 2).",
+        },
+        {
+          q: "¿El código fuente y el despliegue son míos?",
+          a: "Sí. Cuando el proyecto es un encargo a medida, trabajamos sobre repositorios claros, documentación de despliegue y control total del producto según el acuerdo de licencia y propiedad intelectual.",
+        },
+        {
+          q: "¿Dónde puedo probar los juegos y experimentos?",
+          a: "Todos los experimentos públicos, herramientas gratuitas y juegos (empezando por Simulación) viven en labs.grolow.com.",
+        },
+      ],
+    },
+    contact: {
+      eyebrow: "Hablemos de tu idea",
+      headingA: "Cuéntanos qué software",
+      headingB: "quieres construir.",
+      desc: "Cuanto más concreto sea el punto de partida, más rápido te damos un plan, un alcance realista y el siguiente paso.",
+      place: "Santo Domingo · República Dominicana",
+      phoneLabel: "WhatsApp",
+      form: {
+        name: "Tu nombre",
+        namePlaceholder: "Ej. Ana Pérez",
+        type: "¿Qué quieres crear?",
+        typeOptions: [
+          "Plataforma SaaS",
+          "Herramienta interna o automatización",
+          "Aplicación web o móvil",
+          "Videojuego o experiencia interactiva",
+          "MVP / Prototipo rápido",
+        ],
+        details: "Cuéntanos brevemente el proyecto",
+        detailsPlaceholder: "¿Qué problema resuelve, para quién es y qué necesitas primero?",
+        submit: "Enviar brief por WhatsApp",
+        note: "Abre WhatsApp con tu mensaje listo — sin spam ni formularios perdidos.",
+      },
+    },
+    footer: {
+      closing: "Construyamos algo real.",
+      closingCta: "Escríbeme por WhatsApp",
+      closingMessage: "Hola, vi studio.grolow.com y quiero construir un software / app / juego.",
+      tagline: "Ingeniería y diseño de producto para SaaS, herramientas, apps y videojuegos.",
+      accent: "Explora prototipos en vivo en labs.grolow.com →",
+      colEco: "Ecosistema",
+      colLabs: "En Labs",
+      colContact: "Contacto",
+      rights: "Todos los derechos reservados.",
+    },
+  },
+  en: {
+    nav: {
+      build: "What we build",
+      work: "Work",
+      method: "Method",
+      labs: "Labs",
+      faq: "FAQ",
+      cta: "Discuss your product",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+    },
+    hero: {
+      eyebrow: "Grolow Studio · Software Engineering · Santo Domingo",
+      lines: [
+        { text: "We build", accent: false },
+        { text: "software that", accent: true },
+        { text: "scales and", accent: true },
+        { text: "plays.", accent: false },
+      ],
+      subtitle:
+        "We are Grolow's product engineering arm: SaaS platforms, sharp tools, web and mobile apps, and interactive games built to ship.",
+      ctaPrimary: "Start a project",
+      ctaSecondary: "Explore Grolow Labs",
+      dialLabel: "Grolow Studio focus",
+      pillars: [
+        {
+          id: "saas",
+          label: "SaaS",
+          line: "Multi-tenant platforms with billing, dashboards, APIs, and scalable architecture.",
+        },
+        {
+          id: "tools",
+          label: "Tools",
+          line: "Web utilities, internal automations, and AI workflows that eliminate manual work.",
+        },
+        {
+          id: "apps",
+          label: "Apps",
+          line: "Fast web and mobile applications designed for real everyday usage.",
+        },
+        {
+          id: "games",
+          label: "Games",
+          line: "Playable prototypes, simulations, and Godot 4 / WebGL 2 browser games.",
+        },
+      ],
+    },
+    disciplines: {
+      eyebrow: "What we build",
+      headingA: "One engineering bar.",
+      headingB: "Four product formats.",
+      intro:
+        "While grolow.com builds high-converting websites for businesses, Grolow Studio designs and engineers the software behind ideas, operations, and interactive worlds.",
+      items: [
+        {
+          num: "01",
+          tag: "Recurring product",
+          title: "SaaS",
+          desc: "From lean MVPs to full platforms with subscriptions, permissions, analytics dashboards, and production databases.",
+          stack: ["Next.js", "PostgreSQL", "Stripe / Auth", "APIs"],
+        },
+        {
+          num: "02",
+          tag: "Efficiency & AI",
+          title: "Tools",
+          desc: "Internal dashboards, calculators, editors, bots, and automations built to remove repetitive work for teams.",
+          stack: ["TypeScript", "Node / Python", "LLMs", "Webhooks"],
+        },
+        {
+          num: "03",
+          tag: "Web & mobile",
+          title: "Applications",
+          desc: "Focused web and mobile apps for operations, personal finance, interactive catalogs, and cross-platform workflows.",
+          stack: ["React", "Expo / RN", "Tailwind", "Cloud"],
+        },
+        {
+          num: "04",
+          tag: "Interactive",
+          title: "Games",
+          desc: "Playable experiences, simulations, and WebGL 2 prototypes built to run right in the browser.",
+          stack: ["Godot 4", "GDScript", "WebGL 2", "Web Audio"],
+        },
+      ],
+    },
+    ecosystem: {
+      eyebrow: "Grolow Ecosystem",
+      heading: "Three spaces. One standard.",
+      cards: [
+        {
+          domain: "grolow.com",
+          role: "Web agency",
+          desc: "Conversion websites, WhatsApp stores, redesigns, and managed care for businesses.",
+          cta: "Visit grolow.com",
+          href: "https://www.grolow.com",
+          external: true,
+          active: false,
+        },
+        {
+          domain: "studio.grolow.com",
+          role: "Product engineering",
+          desc: "Custom software creation: SaaS, tools, web/mobile apps, and video games.",
+          cta: "You are here",
+          href: "#construimos",
+          external: false,
+          active: true,
+        },
+        {
+          domain: "labs.grolow.com",
+          role: "Open lab",
+          desc: "Public demos, free utilities, AI experiments, and playable browser games.",
+          cta: "Open Labs",
+          href: "https://labs.grolow.com",
+          external: true,
+          active: false,
+        },
+      ],
+    },
+    work: {
+      eyebrow: "Products & prototypes",
+      headingA: "Software already",
+      headingB: "built or in testing.",
+      projects: [
+        {
+          badge: "Live on Labs",
+          badgeTone: "lime" as const,
+          category: "Game · Godot 4",
+          title: "Simulación",
+          desc: "WebGL 2 browser game exported from Godot 4.7.2 and chunk-streamed directly from Grolow Labs.",
+          meta: "WebGL 2 · Desktop · ~156 MB",
+          cta: "Play on Labs",
+          href: "https://labs.grolow.com/games/simulation",
+          external: true,
+        },
+        {
+          badge: "App MVP",
+          badgeTone: "cyan" as const,
+          category: "Mobile app · Expo",
+          title: "Omosi",
+          desc: "Personal finance app for tracking income, purchases, sales, and clean visual profit stats.",
+          meta: "React Native · Personal finance",
+          cta: "View on GitHub",
+          href: "https://github.com/warling-lopez/omosi-mvp",
+          external: true,
+        },
+        {
+          badge: "SaaS / Demo",
+          badgeTone: "cyan" as const,
+          category: "Operations · Panel + App",
+          title: "PLAY Academias",
+          desc: "White-label management platform for baseball academies with admin dashboard and parent app.",
+          meta: "Multi-role · Web App",
+          cta: "Ask for demo",
+          href: "#contacto",
+          external: false,
+        },
+        {
+          badge: "AI Tool",
+          badgeTone: "cyan" as const,
+          category: "Automation",
+          title: "W.AI / OpenWally",
+          desc: "Assistants and utilities focused on automating repetitive tasks and speeding up daily workflows.",
+          meta: "TypeScript · AI workflows",
+          cta: "View on GitHub",
+          href: "https://github.com/warling-lopez/OpenWally",
+          external: true,
+        },
+      ],
+    },
+    method: {
+      eyebrow: "Our method",
+      heading: "How we build",
+      subheading: "No fluff, no endless sprints, no black boxes. Every phase delivers something real you can test.",
+      steps: [
+        {
+          num: "01",
+          title: "Definition",
+          desc: "We turn the idea into clear flows, MVP scope, and the exact core that should ship first.",
+        },
+        {
+          num: "02",
+          title: "Architecture",
+          desc: "We define the database, stack, and clean structure before building the first screen.",
+        },
+        {
+          num: "03",
+          title: "Build",
+          desc: "Continuous working builds. You test live software early and we iterate fast.",
+        },
+        {
+          num: "04",
+          title: "Launch & scale",
+          desc: "Production deploy, domains, observability, and a clear roadmap grounded in real usage.",
+        },
+      ],
+      pillars: [
+        {
+          title: "Architecture that lasts",
+          desc: "Clean separation of domain, UI, and data so the product grows without rewrites.",
+        },
+        {
+          title: "Intentional interfaces",
+          desc: "No bloated dashboards: every button, state, and screen serves a real user job.",
+        },
+        {
+          title: "Speed from day one",
+          desc: "Lean bundles, measured code, and edge delivery so apps and tools feel instant.",
+        },
+      ],
+    },
+    faq: {
+      eyebrow: "FAQ",
+      heading: "Common questions",
+      items: [
+        {
+          q: "What's the difference between grolow.com, studio.grolow.com, and labs.grolow.com?",
+          a: "grolow.com is our web agency for businesses that need sites that sell. studio.grolow.com is the product engineering arm for SaaS, tools, apps, and games. labs.grolow.com is the open lab for public demos, free utilities, and playable browser games.",
+        },
+        {
+          q: "Can you take an idea to a working MVP?",
+          a: "Yes. We cut what isn't essential, define the core loop that validates the idea, and ship a usable MVP in weeks.",
+        },
+        {
+          q: "What stack do you use?",
+          a: "For web & SaaS: TypeScript, React, Next.js, Tailwind CSS, Node.js, Python, and PostgreSQL. For mobile: Expo / React Native. For games & simulations: Godot 4 with WebGL 2 export.",
+        },
+        {
+          q: "Do I own the source code?",
+          a: "Yes. Custom engagements run on clean repositories with deployment docs and full ownership per the project agreement.",
+        },
+        {
+          q: "Where can I try your games and experiments?",
+          a: "All public experiments, free tools, and playable games (starting with Simulación) live at labs.grolow.com.",
+        },
+      ],
+    },
+    contact: {
+      eyebrow: "Let's talk",
+      headingA: "Tell us what software",
+      headingB: "you want to build.",
+      desc: "The clearer your starting point, the faster we can share a realistic scope and next step.",
+      place: "Santo Domingo · Dominican Republic",
+      phoneLabel: "WhatsApp",
+      form: {
+        name: "Your name",
+        namePlaceholder: "e.g. Alex Rivera",
+        type: "What are you building?",
+        typeOptions: [
+          "SaaS platform",
+          "Internal tool or automation",
+          "Web or mobile app",
+          "Video game or interactive demo",
+          "MVP / Rapid prototype",
+        ],
+        details: "Brief description",
+        detailsPlaceholder: "What problem does it solve, who is it for, and what ships first?",
+        submit: "Send brief on WhatsApp",
+        note: "Opens WhatsApp with your message pre-filled — no lost forms.",
+      },
+    },
+    footer: {
+      closing: "Let's build something real.",
+      closingCta: "Message on WhatsApp",
+      closingMessage: "Hi, I saw studio.grolow.com and want to build a software product / app / game.",
+      tagline: "Product engineering and design for SaaS, tools, apps, and video games.",
+      accent: "Try live prototypes at labs.grolow.com →",
+      colEco: "Ecosystem",
+      colLabs: "Inside Labs",
+      colContact: "Contact",
+      rights: "All rights reserved.",
+    },
+  },
+} as const;
